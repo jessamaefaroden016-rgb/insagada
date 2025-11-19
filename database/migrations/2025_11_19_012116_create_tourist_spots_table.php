@@ -6,35 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up()
-{
-    Schema::create('tourist_spots', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->text('description')->nullable();
-        $table->string('image')->nullable();
-        $table->string('location')->nullable();
-        $table->timestamps();
-    });
-}
+    
+    public function up(): void
+    {
+        Schema::create('tourist_spots', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('image')->nullable();
+            $table->string('location')->nullable();
+            $table->timestamps();
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('tourist_spots');
     }
 };
-
-    public function index() {
-    $spots = TouristSpot::latest()->paginate(12);
-    return view('spots.index', compact('spots'));
-}
-    public function index() {
-    return TouristSpot::all();
-}
-
